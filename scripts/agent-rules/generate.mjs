@@ -164,18 +164,10 @@ const agentsBlock = [
   `<!-- ${GEN} -->`,
   `## Domain Routing`,
   ``,
-  `Per-domain routers pair the live tools with their offline (advanced-server)`,
-  `counterparts. Every domain is available on demand in ANY MCP client as a slash`,
-  `prompt (\`/color_grade_workflow\`, \`/timeline_edit_workflow\`, \`/conform_workflow\`,`,
-  `\`/delivery_workflow\`, \`/analyze_media\`) and as canonical skills in`,
-  `\`.agents/skills/\` (Claude Code loads content-complete \`.claude/skills/\` copies`,
-  `kept byte-identical by \`scripts/agent-rules/sync_portable_assets.py\` and its`,
-  `parity guard). Full per-action depth lives in \`docs/kernels/\`.`,
+  `Load the skill for the requested operation from \`.agents/skills/\`. Each skill`,
+  `links to the applicable tools, guides and kernel reference.`,
   ``,
-  ...DOMAINS.map((d) => {
-    const depth = d.guide ? `${d.kernel} + ${d.guide}` : d.kernel;
-    return `- **${d.title}** (\`/${d.prompt}\`, skill \`${d.skill}\`) — ${d.when}. Live: ${d.live.split(' (')[0]}. Offline: ${d.offline.split(' (')[0]}. Depth: ${depth}.`;
-  }),
+  ...DOMAINS.map((d) => `- **${d.title}** — \`${d.skill}\` (\`/${d.prompt}\`).`),
 ].join('\n');
 emitBlock('AGENTS.md', '<!-- BEGIN GENERATED: domain-routing -->', '<!-- END GENERATED: domain-routing -->', agentsBlock);
 
